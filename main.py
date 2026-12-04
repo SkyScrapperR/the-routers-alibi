@@ -4,17 +4,22 @@
 Writes a single comedic line, spoken in the voice of a WiFi router
 explaining why it dropped the connection at exactly the wrong moment,
 to $MAKEFUN_OUTPUT_DIR/entry.txt (fallback: /output/entry.txt).
-Stdlib only, no network, fully deterministic. The line is 129
+Stdlib only, no network, fully deterministic. The line is 105
 characters, one line, no trailing newline.
+
+The joke: instead of the stock "99% download" outage, the router
+confesses it intervened on purpose mid-argument -- then reframes its
+whole job in the payoff: keep the peace, not the connection. The
+swerve is the laugh, and the router sounds like a person with a
+flimsy excuse, not an error message.
 """
 
 import os
 import sys
 
 LINE = (
-    "Your download hit 99% and I panicked \u2014 if it finished, "
-    "you wouldn't need me anymore. So I dropped it. "
-    "I'm not broken, I'm clingy."
+    "You were winning the argument, so I stepped in \u2014 "
+    "a router's job is to keep the peace, not the connection."
 )
 
 
@@ -24,6 +29,9 @@ def main() -> int:
         return 1
     if LINE != LINE.strip():
         print("line has leading/trailing whitespace", file=sys.stderr)
+        return 1
+    if "\n" in LINE or "\r" in LINE:
+        print("line must be a single line", file=sys.stderr)
         return 1
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
